@@ -22,6 +22,9 @@ import { Route as AppMapRouteImport } from './routes/app.map'
 import { Route as AppLeaderboardRouteImport } from './routes/app.leaderboard'
 import { Route as AppIdentifyRouteImport } from './routes/app.identify'
 import { Route as AppGuideRouteImport } from './routes/app.guide'
+import { Route as AppCityRouteImport } from './routes/app.city'
+import { Route as AppCampaignRouteImport } from './routes/app.campaign'
+import { Route as AppArenaRouteImport } from './routes/app.arena'
 import { Route as AdminTransactionsRouteImport } from './routes/admin.transactions'
 import { Route as AdminReportsRouteImport } from './routes/admin.reports'
 import { Route as AdminNewRouteImport } from './routes/admin.new'
@@ -91,6 +94,21 @@ const AppGuideRoute = AppGuideRouteImport.update({
   path: '/guide',
   getParentRoute: () => AppRoute,
 } as any)
+const AppCityRoute = AppCityRouteImport.update({
+  id: '/city',
+  path: '/city',
+  getParentRoute: () => AppRoute,
+} as any)
+const AppCampaignRoute = AppCampaignRouteImport.update({
+  id: '/campaign',
+  path: '/campaign',
+  getParentRoute: () => AppRoute,
+} as any)
+const AppArenaRoute = AppArenaRouteImport.update({
+  id: '/arena',
+  path: '/arena',
+  getParentRoute: () => AppRoute,
+} as any)
 const AdminTransactionsRoute = AdminTransactionsRouteImport.update({
   id: '/transactions',
   path: '/transactions',
@@ -115,6 +133,9 @@ export interface FileRoutesByFullPath {
   '/admin/new': typeof AdminNewRoute
   '/admin/reports': typeof AdminReportsRoute
   '/admin/transactions': typeof AdminTransactionsRoute
+  '/app/arena': typeof AppArenaRoute
+  '/app/campaign': typeof AppCampaignRoute
+  '/app/city': typeof AppCityRoute
   '/app/guide': typeof AppGuideRoute
   '/app/identify': typeof AppIdentifyRoute
   '/app/leaderboard': typeof AppLeaderboardRoute
@@ -131,6 +152,9 @@ export interface FileRoutesByTo {
   '/admin/new': typeof AdminNewRoute
   '/admin/reports': typeof AdminReportsRoute
   '/admin/transactions': typeof AdminTransactionsRoute
+  '/app/arena': typeof AppArenaRoute
+  '/app/campaign': typeof AppCampaignRoute
+  '/app/city': typeof AppCityRoute
   '/app/guide': typeof AppGuideRoute
   '/app/identify': typeof AppIdentifyRoute
   '/app/leaderboard': typeof AppLeaderboardRoute
@@ -150,6 +174,9 @@ export interface FileRoutesById {
   '/admin/new': typeof AdminNewRoute
   '/admin/reports': typeof AdminReportsRoute
   '/admin/transactions': typeof AdminTransactionsRoute
+  '/app/arena': typeof AppArenaRoute
+  '/app/campaign': typeof AppCampaignRoute
+  '/app/city': typeof AppCityRoute
   '/app/guide': typeof AppGuideRoute
   '/app/identify': typeof AppIdentifyRoute
   '/app/leaderboard': typeof AppLeaderboardRoute
@@ -170,6 +197,9 @@ export interface FileRouteTypes {
     | '/admin/new'
     | '/admin/reports'
     | '/admin/transactions'
+    | '/app/arena'
+    | '/app/campaign'
+    | '/app/city'
     | '/app/guide'
     | '/app/identify'
     | '/app/leaderboard'
@@ -186,6 +216,9 @@ export interface FileRouteTypes {
     | '/admin/new'
     | '/admin/reports'
     | '/admin/transactions'
+    | '/app/arena'
+    | '/app/campaign'
+    | '/app/city'
     | '/app/guide'
     | '/app/identify'
     | '/app/leaderboard'
@@ -204,6 +237,9 @@ export interface FileRouteTypes {
     | '/admin/new'
     | '/admin/reports'
     | '/admin/transactions'
+    | '/app/arena'
+    | '/app/campaign'
+    | '/app/city'
     | '/app/guide'
     | '/app/identify'
     | '/app/leaderboard'
@@ -315,6 +351,27 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof AppGuideRouteImport
       parentRoute: typeof AppRoute
     }
+    '/app/city': {
+      id: '/app/city'
+      path: '/city'
+      fullPath: '/app/city'
+      preLoaderRoute: typeof AppCityRouteImport
+      parentRoute: typeof AppRoute
+    }
+    '/app/campaign': {
+      id: '/app/campaign'
+      path: '/campaign'
+      fullPath: '/app/campaign'
+      preLoaderRoute: typeof AppCampaignRouteImport
+      parentRoute: typeof AppRoute
+    }
+    '/app/arena': {
+      id: '/app/arena'
+      path: '/arena'
+      fullPath: '/app/arena'
+      preLoaderRoute: typeof AppArenaRouteImport
+      parentRoute: typeof AppRoute
+    }
     '/admin/transactions': {
       id: '/admin/transactions'
       path: '/transactions'
@@ -356,6 +413,9 @@ const AdminRouteChildren: AdminRouteChildren = {
 const AdminRouteWithChildren = AdminRoute._addFileChildren(AdminRouteChildren)
 
 interface AppRouteChildren {
+  AppArenaRoute: typeof AppArenaRoute
+  AppCampaignRoute: typeof AppCampaignRoute
+  AppCityRoute: typeof AppCityRoute
   AppGuideRoute: typeof AppGuideRoute
   AppIdentifyRoute: typeof AppIdentifyRoute
   AppLeaderboardRoute: typeof AppLeaderboardRoute
@@ -367,6 +427,9 @@ interface AppRouteChildren {
 }
 
 const AppRouteChildren: AppRouteChildren = {
+  AppArenaRoute: AppArenaRoute,
+  AppCampaignRoute: AppCampaignRoute,
+  AppCityRoute: AppCityRoute,
   AppGuideRoute: AppGuideRoute,
   AppIdentifyRoute: AppIdentifyRoute,
   AppLeaderboardRoute: AppLeaderboardRoute,

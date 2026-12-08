@@ -1,3 +1,4 @@
+import { GAME_COPY } from "@/lib/game/copy";
 import { createContext, useCallback, useContext, useEffect, useState, type ReactNode } from "react";
 import {
   apiRequest,
@@ -116,6 +117,7 @@ const LOCALE_KEY = "yoha:locale:v1";
 const DEFAULT_LOCALE: Locale = "vi";
 
 const KOREAN_TRANSLATIONS: Record<string, string> = {
+  ...GAME_COPY.ko,
   languageLabel: "언어",
   english: "English",
   vietnamese: "Tiếng Việt",
@@ -619,6 +621,7 @@ const KOREAN_TRANSLATIONS: Record<string, string> = {
 
 const TRANSLATIONS = {
   vi: {
+    ...GAME_COPY.vi,
     languageLabel: "Ngôn ngữ",
     english: "English",
     vietnamese: "Tiếng Việt",
@@ -1141,6 +1144,7 @@ const TRANSLATIONS = {
     leaderboardYouSuffix: " (Bạn)",
   },
   en: {
+    ...GAME_COPY.en,
     languageLabel: "Language",
     english: "English",
     vietnamese: "Vietnamese",

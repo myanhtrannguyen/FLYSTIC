@@ -9,12 +9,17 @@ FLYSTIC là website thu gom nhựa trong khuôn viên trường, do sinh viên �
 | Khu vực | Tính năng |
 | --- | --- |
 | [Mascot FLYSTIC](https://yoha.io.vn/#mascots) | Gặp bốn bạn đồng hành và năm mascot phân loại nhựa. |
+| [Thành Phố Xanh](https://yoha.io.vn/app/city) | Chọn và nuôi mascot, mở khóa trang phục, trồng cây và xây công trình. |
+| [Chiến dịch](https://yoha.io.vn/app/campaign) | Tạo chiến dịch, thêm mascot, chụp hoặc tải ảnh tái chế và xem bảng xếp hạng. Có thể tham gia chiến dịch mẫu bằng mã `ECO-HUST` hoặc `GREEN-BK`. |
+| [Đấu trường Mascot](https://yoha.io.vn/app/arena) | Đấu theo lượt với đối thủ mô phỏng, tích năng lượng và gọi mascot loại nhựa trợ giúp để nhận điểm hạng, XP và hạt xanh. |
 | [Bản đồ công khai](https://yoha.io.vn/app/map) | Xem điểm thu gom và thông tin từng trạm. |
 | Sinh viên | Đăng ký, đăng nhập, quét QR bằng camera hoặc ảnh, nhập mã thủ công, xem lịch sử, bảng xếp hạng và số điểm dành cho đổi quà hoặc gây quỹ. |
 | [Nhận diện nhựa](https://yoha.io.vn/app/identify) | Sau khi đăng nhập sinh viên, chụp một vật phẩm hoặc tải ảnh lên để AI gợi ý loại nhựa và hướng dẫn phân loại. |
 | Quản trị trạm | Tạo QR theo loại, khối lượng và chất lượng nhựa, theo dõi giao dịch, bàn giao nhựa, xem và xuất báo cáo CSV. |
 
 Quy trình thu gom gồm hướng dẫn phân loại PET, HDPE, PP, LDPE và PS tại `/app/guide`. Mã QR giao dịch có hiệu lực trong năm phút. Trình duyệt yêu cầu cấp quyền camera khi bắt đầu quét. Bạn cũng có thể tải ảnh QR lên hoặc nhập mã trực tiếp.
+
+Ba mục trò chơi yêu cầu đăng nhập sinh viên. Tiến trình và ảnh chiến dịch được lưu theo tài khoản trên trình duyệt đang dùng. Điểm chiến dịch và đấu trường tính riêng với điểm đổi quà.
 
 Kết quả nhận diện là ước tính. Chụp rõ mã tái chế nếu có. Website nén ảnh và loại bỏ metadata trước khi gửi đến Workers AI để phân tích.
 
@@ -58,6 +63,7 @@ Frontend dùng React, TypeScript, TanStack Start, Tailwind CSS và Nitro. Worker
 ```bash
 npm run typecheck
 npm run test:identify
+npm run test:game
 npm run build
 npm run preview
 ```

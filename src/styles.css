@@ -101,3 +101,57 @@
   0% { transform: translate(0, 0) rotate(0deg); }
   100% { transform: translate(0, -40px) rotate(360deg); }
 }
+
+.game-sprite {
+  background-image: url("/mascots/game-sprites.png");
+  background-size: 1000% 2100%;
+  background-position: var(--sprite-x) var(--sprite-y);
+  background-repeat: no-repeat;
+  image-rendering: pixelated;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .game-sprite-moving {
+    animation: mascot-frames 1s steps(1, end) infinite;
+  }
+
+  .game-mascot-walk {
+    animation: mascot-walk 4s steps(8, end) infinite alternate;
+  }
+
+  .game-mascot-turn {
+    animation: mascot-turn 360ms ease-out;
+  }
+}
+
+@keyframes mascot-frames {
+  50% { background-position-x: var(--sprite-step-x); }
+}
+
+@keyframes mascot-walk {
+  from { transform: translateX(-10px); }
+  to { transform: translateX(10px); }
+}
+
+@keyframes mascot-turn {
+  40% { translate: var(--turn-direction, 18px) -10px; }
+}
+
+.game-progress {
+  appearance: none;
+  overflow: hidden;
+  border-radius: 9999px;
+  background: var(--color-secondary);
+}
+
+.game-progress::-webkit-progress-bar {
+  background: var(--color-secondary);
+}
+
+.game-progress::-webkit-progress-value {
+  background: var(--color-primary);
+}
+
+.game-progress::-moz-progress-bar {
+  background: var(--color-primary);
+}

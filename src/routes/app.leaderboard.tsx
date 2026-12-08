@@ -131,6 +131,15 @@ function LeaderboardPage() {
         {t("leaderboardDescription")}
       </p>
 
+      <div className="mt-3">
+        <Link
+          to="/app/arena"
+          className="inline-flex rounded-xl border border-border bg-card px-4 py-2 text-sm font-semibold hover:bg-secondary"
+        >
+          {t("gameArena")}
+        </Link>
+      </div>
+
       <div className="mt-4 inline-flex rounded-full bg-secondary p-1 text-xs font-semibold">
         {[
           { k: "week", l: t("leaderboardWeek") },

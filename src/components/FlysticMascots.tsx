@@ -1,3 +1,4 @@
+import { Link } from "@tanstack/react-router";
 import {
   type Locale,
   type PlasticType,
@@ -68,6 +69,17 @@ export function FlysticMascotGallery() {
       >
         {t("mascotGallery")}
       </h2>
+      <div className="mt-3 flex flex-wrap gap-4 text-sm font-semibold text-primary">
+        <Link to="/app/city" className="underline underline-offset-4">
+          {t("gameCity")}
+        </Link>
+        <Link to="/app/campaign" className="underline underline-offset-4">
+          {t("campaignNavBtn")}
+        </Link>
+        <Link to="/app/arena" className="underline underline-offset-4">
+          {t("gameArena")}
+        </Link>
+      </div>
       <div className="mt-6 grid gap-5 xl:grid-cols-[4fr_5fr]">
         {groups.map(({ heading, names }) => (
           <div

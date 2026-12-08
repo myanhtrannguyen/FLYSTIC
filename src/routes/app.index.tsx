@@ -1,3 +1,7 @@
+import { GameLinks } from "@/components/game/GameLayout";
+import { GameSprite } from "@/components/game/GameSprite";
+import { useMascotGame } from "@/lib/game/game-context";
+import { mascotName } from "@/lib/game/models";
 import { createFileRoute, Link } from "@tanstack/react-router";
 import { type CSSProperties } from "react";
 import {
@@ -16,6 +20,9 @@ export const Route = createFileRoute("/app/")({
 
 function StudentHome() {
   const { state } = useFlystic();
+  const {
+    game: { pet },
+  } = useMascotGame();
   const u = state.user!;
   const myTransactions = state.transactions.filter(
     (transaction) => transaction.userId === u.id,
@@ -109,20 +116,25 @@ function StudentHome() {
           </Link>
         </div>
 
-        <Link
-          to="/"
-          hash="mascots"
-          className="mt-6 inline-flex items-center gap-3 rounded-xl border border-border bg-card px-4 py-2 text-sm font-semibold hover:bg-secondary"
-        >
-          <img
-            src="/mascots/sproutling.png"
-            alt=""
-            width={36}
-            height={36}
-            className="[image-rendering:pixelated]"
-          />
-          {t("mascotMeet")}
-        </Link>
+        <section className="mt-6 rounded-3xl border border-primary/15 bg-card p-4">
+          <div className="mb-3 flex items-center gap-3">
+            <GameSprite
+              mascot={pet.species}
+              skin={pet.skin}
+              level={pet.level}
+              size={54}
+            />
+            <div>
+              <h2 className="font-bold">
+                {pet.nickname || t(mascotName[pet.species])}
+              </h2>
+              <p className="text-xs text-muted-foreground">
+                {t("gameLevel", { level: pet.level })}
+              </p>
+            </div>
+          </div>
+          <GameLinks />
+        </section>
 
         <Section title={t("studentRecentActivity") || "Hoạt động gần đây"}>
           {recent.length === 0 ? (
