@@ -4,15 +4,15 @@ import { useCallback, useEffect, useRef, useState } from "react";
 import {
   getLocalizedCollectionPoint,
   getTransactionStatus,
-  useYoha,
+  useFlystic,
   useTranslation,
   PLASTIC_SHORT,
   PLASTIC_ICON,
   CLEAN_SHORT,
   type PointDestination,
   type Transaction,
-} from "@/lib/yoha-store";
-import { YohaApiError } from "@/lib/yoha-api";
+} from "@/lib/flystic-store";
+import { FlysticApiError } from "@/lib/flystic-api";
 
 export const Route = createFileRoute("/app/scan")({
   component: ScanPage,
@@ -21,7 +21,7 @@ export const Route = createFileRoute("/app/scan")({
 const normalizeToken = (value: string) => value.trim().toUpperCase();
 
 function ScanPage() {
-  const { state, confirmTransaction, getTransaction } = useYoha();
+  const { state, confirmTransaction, getTransaction } = useFlystic();
   const { t } = useTranslation();
   const navigate = useNavigate();
   const videoRef = useRef<HTMLVideoElement | null>(null);
@@ -187,7 +187,7 @@ function ScanPage() {
       setToken("");
       stopScanner();
     } catch (cause) {
-      if (cause instanceof YohaApiError) {
+      if (cause instanceof FlysticApiError) {
         if (cause.status === 401) {
           setError(t("scanSessionExpired"));
         } else if (cause.status === 403) {

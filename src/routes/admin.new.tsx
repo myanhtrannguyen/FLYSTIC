@@ -4,7 +4,7 @@ import { Check, Copy } from "lucide-react";
 import { QRCodeSVG } from "qrcode.react";
 import {
   useTranslation,
-  useYoha,
+  useFlystic,
   calculatePoints,
   localeToNumberFormat,
   PLASTIC_LABELS,
@@ -20,7 +20,7 @@ import {
   type PlasticType,
   type Cleanliness,
   type Transaction,
-} from "@/lib/yoha-store";
+} from "@/lib/flystic-store";
 
 export const Route = createFileRoute("/admin/new")({
   component: NewTransaction,
@@ -34,7 +34,7 @@ const roundKg = (value: number) => Math.round(value * 100) / 100;
 
 function NewTransaction() {
   const { t } = useTranslation();
-  const { state, createTransaction, cancelTransaction, getTransaction, isRemote } = useYoha();
+  const { state, createTransaction, cancelTransaction, getTransaction, isRemote } = useFlystic();
   const [lines, setLines] = useState<Line[]>([
     { plasticType: "PET", quantity: 1, cleanliness: "CLEAN" },
   ]);

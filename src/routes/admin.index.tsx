@@ -11,15 +11,15 @@ import {
   PLASTIC_SHORT,
   type PlasticType,
   useTranslation,
-  useYoha,
-} from "@/lib/yoha-store";
+  useFlystic,
+} from "@/lib/flystic-store";
 
 export const Route = createFileRoute("/admin/")({
   component: AdminDashboard,
 });
 
 function AdminDashboard() {
-  const { emptyCollectionPoint, state, isRemote } = useYoha();
+  const { emptyCollectionPoint, state, isRemote } = useFlystic();
   const { t } = useTranslation();
   const [handoverMessage, setHandoverMessage] = useState<string | null>(null);
   const stationName = state.user?.collectionPoint ?? COLLECTION_POINTS[0].name;

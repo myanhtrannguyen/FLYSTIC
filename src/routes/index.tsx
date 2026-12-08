@@ -3,7 +3,7 @@ import "@fontsource/lexend/400.css";
 import "@fontsource/lexend/500.css";
 import "@fontsource/lexend/600.css";
 import "@fontsource/lexend/700.css";
-import { YohaLanding } from "@/components/YohaLanding";
+import { FlysticLanding } from "@/components/FlysticLanding";
 
 export const Route = createFileRoute("/")({
   head: () => ({
@@ -22,5 +22,5 @@ export const Route = createFileRoute("/")({
       },
     ],
   }),
-  component: YohaLanding,
+  component: FlysticLanding,
 });

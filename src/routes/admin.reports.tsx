@@ -5,8 +5,8 @@ import {
   localeToNumberFormat,
   PLASTIC_ICON,
   useTranslation,
-  useYoha,
-} from "@/lib/yoha-store";
+  useFlystic,
+} from "@/lib/flystic-store";
 
 export const Route = createFileRoute("/admin/reports")({
   component: ReportsPage,
@@ -26,7 +26,7 @@ function escapeCsv(value: string | number) {
 }
 
 function ReportsPage() {
-  const { state } = useYoha();
+  const { state } = useFlystic();
   const { t } = useTranslation();
   const [downloaded, setDownloaded] = useState(false);
   const [view, setView] = useState<"demo" | "live">("demo");

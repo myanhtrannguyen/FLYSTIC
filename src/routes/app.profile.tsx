@@ -1,7 +1,7 @@
 import { createFileRoute, useNavigate } from "@tanstack/react-router";
 import { useState, type ReactNode } from "react";
 import { ChevronRight, CircleHelp, Languages, Mail, Settings2, ShieldCheck, X } from "lucide-react";
-import { getTransactionStatus, useTranslation, useYoha } from "@/lib/yoha-store";
+import { getTransactionStatus, useTranslation, useFlystic } from "@/lib/flystic-store";
 
 export const Route = createFileRoute("/app/profile")({
   component: ProfilePage,
@@ -10,7 +10,7 @@ export const Route = createFileRoute("/app/profile")({
 type ProfilePanel = "settings" | "help" | "terms";
 
 function ProfilePage() {
-  const { state, signOut } = useYoha();
+  const { state, signOut } = useFlystic();
   const { locale, setLocale, t } = useTranslation();
   const navigate = useNavigate();
   const [activePanel, setActivePanel] = useState<ProfilePanel | null>(null);

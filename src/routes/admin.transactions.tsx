@@ -8,8 +8,8 @@ import {
   PLASTIC_ICON,
   PLASTIC_SHORT,
   useTranslation,
-  useYoha,
-} from "@/lib/yoha-store";
+  useFlystic,
+} from "@/lib/flystic-store";
 
 export const Route = createFileRoute("/admin/transactions")({
   component: TransactionsPage,
@@ -18,7 +18,7 @@ export const Route = createFileRoute("/admin/transactions")({
 const STATUS_OPTIONS = ["all", "confirmed", "pending", "expired", "cancelled"] as const;
 
 function TransactionsPage() {
-  const { state } = useYoha();
+  const { state } = useFlystic();
   const { t } = useTranslation();
   const STATUS_LABEL: Record<string, string> = {
     all: t("adminStatusAll"),

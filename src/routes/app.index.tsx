@@ -6,18 +6,20 @@ import {
   localeToNumberFormat,
   PLASTIC_ICON,
   PLASTIC_SHORT,
-  useYoha,
-} from "@/lib/yoha-store";
-import { useTranslation } from "@/lib/yoha-store";
+  useFlystic,
+  useTranslation,
+} from "@/lib/flystic-store";
 
 export const Route = createFileRoute("/app/")({
   component: StudentHome,
 });
 
 function StudentHome() {
-  const { state } = useYoha();
+  const { state } = useFlystic();
   const u = state.user!;
-  const myTransactions = state.transactions.filter((transaction) => transaction.userId === u.id);
+  const myTransactions = state.transactions.filter(
+    (transaction) => transaction.userId === u.id,
+  );
   const recent = myTransactions.slice(0, 3);
   const confirmedCount = myTransactions.filter(
     (transaction) => getTransactionStatus(transaction) === "confirmed",
@@ -27,51 +29,39 @@ function StudentHome() {
   return (
     <div className="relative min-h-screen overflow-hidden">
       <div className="relative mx-auto max-w-6xl px-5 pb-8 pt-8 animate-fade-in lg:px-10 lg:pt-10">
-        <header className="lg:flex lg:items-start lg:justify-between">
-          <div>
-            <p className="text-sm text-muted-foreground">{t("studentGreeting")}</p>
-            <p className="text-2xl font-bold">{u.name} 👋</p>
-          </div>
+        <header>
+          <p className="text-sm text-muted-foreground">
+            {t("studentGreeting")}
+          </p>
+          <h1 className="mt-1 text-3xl font-bold tracking-tight">{u.name}</h1>
         </header>
 
-        <section className="mt-6 max-w-3xl">
-          <span className="inline-flex items-center gap-2 rounded-full border border-primary/30 bg-primary/10 px-3 py-1 text-xs font-semibold uppercase tracking-wider text-primary">
-            <span className="size-1.5 rounded-full bg-primary" />
-            {t("landingHeroLabel")}
-          </span>
-          <h1 className="mt-4 text-balance text-3xl font-bold leading-tight tracking-tight">
-            {t("landingTitleLine1")}
-            <br />
-            <span className="text-primary">{t("landingTitleLine2")}</span>
-          </h1>
-          <p className="mt-4 text-sm leading-relaxed text-muted-foreground">
-            {t("landingHeroDescription")}
-          </p>
-        </section>
-
-        <div className="relative mt-6 overflow-hidden rounded-3xl bg-foreground p-6 text-background shadow-[var(--shadow-pop)]">
-          <div
-            className="absolute -right-6 -top-6 text-7xl opacity-15 animate-float"
-            style={{ "--r": "-15deg" } as CSSProperties}
-          >
-            ♻️
+        <div className="mt-6 grid gap-3 md:grid-cols-[2fr_1fr_1fr]">
+          <div className="relative overflow-hidden rounded-3xl bg-foreground p-6 text-background shadow-[var(--shadow-pop)]">
+            <div
+              className="absolute -right-6 -top-6 text-7xl opacity-15 animate-float"
+              style={{ "--r": "-15deg" } as CSSProperties}
+            >
+              ♻️
+            </div>
+            <div
+              className="absolute -bottom-4 right-10 text-5xl opacity-10 animate-float"
+              style={
+                { "--r": "10deg", animationDelay: "1.2s" } as CSSProperties
+              }
+            >
+              🧴
+            </div>
+            <p className="text-xs font-semibold uppercase tracking-widest text-primary-glow/70">
+              {t("studentCurrentPoints")}
+            </p>
+            <p className="mt-1 text-4xl font-bold">
+              {state.points.toLocaleString(localeToNumberFormat(state.locale))}{" "}
+              <span className="text-base font-medium opacity-60">
+                {t("studentPoints")}
+              </span>
+            </p>
           </div>
-          <div
-            className="absolute -bottom-4 right-10 text-5xl opacity-10 animate-float"
-            style={{ "--r": "10deg", animationDelay: "1.2s" } as CSSProperties}
-          >
-            🧴
-          </div>
-          <p className="text-xs font-semibold uppercase tracking-widest text-primary-glow/70">
-            {t("studentCurrentPoints")}
-          </p>
-          <p className="mt-1 text-4xl font-bold">
-            {state.points.toLocaleString(localeToNumberFormat(state.locale))}{" "}
-            <span className="text-base font-medium opacity-60">{t("studentPoints")}</span>
-          </p>
-        </div>
-
-        <div className="mt-4 grid max-w-2xl grid-cols-2 gap-3">
           <Stat
             label={t("studentCollected")}
             value={`${state.totalKg.toFixed(2)} kg`}
@@ -84,7 +74,7 @@ function StudentHome() {
           />
         </div>
 
-        <div className="mt-6 grid max-w-3xl grid-cols-3 gap-3">
+        <div className="mt-6 grid grid-cols-2 gap-3 sm:grid-cols-4">
           <Link
             to="/app/scan"
             className="hover-scale rounded-2xl bg-primary p-4 text-center text-xs font-bold text-primary-foreground shadow-[var(--shadow-pop)]"
@@ -92,6 +82,14 @@ function StudentHome() {
             🔳
             <br />
             {t("studentScanQr")}
+          </Link>
+          <Link
+            to="/app/identify"
+            className="hover-scale rounded-2xl bg-card p-4 text-center text-xs font-bold ring-1 ring-border"
+          >
+            📷
+            <br />
+            {t("identifyTitle")}
           </Link>
           <Link
             to="/app/guide"
@@ -111,6 +109,21 @@ function StudentHome() {
           </Link>
         </div>
 
+        <Link
+          to="/"
+          hash="mascots"
+          className="mt-6 inline-flex items-center gap-3 rounded-xl border border-border bg-card px-4 py-2 text-sm font-semibold hover:bg-secondary"
+        >
+          <img
+            src="/mascots/sproutling.png"
+            alt=""
+            width={36}
+            height={36}
+            className="[image-rendering:pixelated]"
+          />
+          {t("mascotMeet")}
+        </Link>
+
         <Section title={t("studentRecentActivity") || "Hoạt động gần đây"}>
           {recent.length === 0 ? (
             <p className="rounded-2xl border border-dashed border-border bg-card p-5 text-center text-sm text-muted-foreground">
@@ -119,12 +132,22 @@ function StudentHome() {
           ) : (
             <ul className="space-y-2">
               {recent.map((transaction) => (
-                <li key={transaction.id} className="rounded-2xl border border-border bg-card p-4">
+                <li
+                  key={transaction.id}
+                  className="rounded-2xl border border-border bg-card p-4"
+                >
                   <div className="flex items-center justify-between">
                     <p className="text-sm font-semibold">
-                      {getLocalizedCollectionPoint(transaction.collectionPoint, t).name}
+                      {
+                        getLocalizedCollectionPoint(
+                          transaction.collectionPoint,
+                          t,
+                        ).name
+                      }
                     </p>
-                    <span className="font-bold text-primary">+{transaction.points}</span>
+                    <span className="font-bold text-primary">
+                      +{transaction.points}
+                    </span>
                   </div>
                   <div className="mt-1 flex flex-wrap gap-1">
                     {transaction.items.map((it, i) => (
@@ -132,8 +155,8 @@ function StudentHome() {
                         key={i}
                         className="rounded-full bg-secondary px-2 py-0.5 text-[11px] text-muted-foreground"
                       >
-                        {PLASTIC_ICON[it.plasticType]} {PLASTIC_SHORT[it.plasticType]} ×{" "}
-                        {it.quantity} kg
+                        {PLASTIC_ICON[it.plasticType]}{" "}
+                        {PLASTIC_SHORT[it.plasticType]} × {it.quantity} kg
                       </span>
                     ))}
                   </div>
@@ -147,7 +170,15 @@ function StudentHome() {
   );
 }
 
-function Stat({ label, value, tone }: { label: string; value: string; tone: string }) {
+function Stat({
+  label,
+  value,
+  tone,
+}: {
+  label: string;
+  value: string;
+  tone: string;
+}) {
   return (
     <div className={`rounded-2xl border border-border p-4 ${tone}`}>
       <p className="text-[10px] font-bold uppercase tracking-wider text-muted-foreground">

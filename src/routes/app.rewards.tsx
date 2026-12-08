@@ -14,23 +14,34 @@ import {
   TreePine,
   UsersRound,
 } from "lucide-react";
-import springFundraiserPhoto from "../../ViT/gay_quy_xuan_yeu_thuong_2026.jpg";
-import greenSummerPhoto from "../../ViT/mua_he_xanh_2026.png.jpeg";
-import springPhoto from "../../ViT/xuan_yeu_thuong_2026.jpg";
-import { localeToNumberFormat, useTranslation, useYoha } from "@/lib/yoha-store";
+import springFundraiserPhoto from "@/assets/vit-spring-fundraiser.jpg";
+import greenSummerPhoto from "@/assets/vit-green-summer.jpg";
+import springPhoto from "@/assets/vit-spring.jpg";
+import {
+  localeToNumberFormat,
+  useTranslation,
+  useFlystic,
+} from "@/lib/flystic-store";
 
-export const Route = createFileRoute("/app/rewards")({ component: CommunityPage });
+export const Route = createFileRoute("/app/rewards")({
+  component: CommunityPage,
+});
 
 type CommunityView = "choices" | "fundraising" | "rewards";
 
-const VIT_FACEBOOK_URL = "https://www.facebook.com/doitinhnguyen.soict?locale=vi_VN";
+const VIT_FACEBOOK_URL =
+  "https://www.facebook.com/doitinhnguyen.soict?locale=vi_VN";
 
 function CommunityPage() {
-  const { state } = useYoha();
+  const { state } = useFlystic();
   const { t } = useTranslation();
   const [view, setView] = useState<CommunityView>("choices");
-  const formattedPoints = state.points.toLocaleString(localeToNumberFormat(state.locale));
-  const formattedFundPoints = state.fundPoints.toLocaleString(localeToNumberFormat(state.locale));
+  const formattedPoints = state.points.toLocaleString(
+    localeToNumberFormat(state.locale),
+  );
+  const formattedFundPoints = state.fundPoints.toLocaleString(
+    localeToNumberFormat(state.locale),
+  );
   const formattedRewardPoints = state.rewardPoints.toLocaleString(
     localeToNumberFormat(state.locale),
   );
@@ -55,7 +66,10 @@ function CommunityPage() {
                 {t("communityPointsDescription")}
               </p>
               <div className="mt-4 grid grid-cols-2 gap-2">
-                <PointBalance label={t("communityFundPointsLabel")} value={formattedFundPoints} />
+                <PointBalance
+                  label={t("communityFundPointsLabel")}
+                  value={formattedFundPoints}
+                />
                 <PointBalance
                   label={t("communityRewardPointsLabel")}
                   value={formattedRewardPoints}
@@ -64,7 +78,9 @@ function CommunityPage() {
             </section>
 
             <section className="mt-7">
-              <h2 className="text-xl font-bold tracking-tight">{t("communityChooseTitle")}</h2>
+              <h2 className="text-xl font-bold tracking-tight">
+                {t("communityChooseTitle")}
+              </h2>
               <p className="mt-2 text-sm leading-relaxed text-muted-foreground">
                 {t("communityChooseDescription")}
               </p>
@@ -133,7 +149,9 @@ function CommunityHero({
         <h1 className="mt-3 text-3xl font-bold leading-[1.15] tracking-tight">
           {t("communityTitle")}
         </h1>
-        <p className="mt-3 text-sm leading-relaxed text-card/85">{t("communityDescription")}</p>
+        <p className="mt-3 text-sm leading-relaxed text-card/85">
+          {t("communityDescription")}
+        </p>
       </div>
     </header>
   );
@@ -200,7 +218,9 @@ function FundraisingView({
           <div className="grid size-11 place-items-center rounded-2xl bg-primary text-xl text-primary-foreground">
             🤝
           </div>
-          <h1 className="mt-4 text-xl font-bold leading-snug">{t("communityVitTeam")}</h1>
+          <h1 className="mt-4 text-xl font-bold leading-snug">
+            {t("communityVitTeam")}
+          </h1>
           <p className="mt-2 text-sm leading-relaxed text-muted-foreground">
             {t("communityVitTeamDescription")}
           </p>
@@ -208,21 +228,27 @@ function FundraisingView({
             {t("communityFundPointsLabel")}: {points} {t("studentPoints")}
           </p>
         </article>
-        <p className="mt-3 text-center text-xs text-muted-foreground">{t("communityMoreTeams")}</p>
+        <p className="mt-3 text-center text-xs text-muted-foreground">
+          {t("communityMoreTeams")}
+        </p>
       </section>
 
       <section className="mt-7">
         <p className="text-xs font-bold uppercase tracking-wider text-primary">
           {t("communityAboutLabel")}
         </p>
-        <h2 className="mt-1 text-xl font-bold tracking-tight">{t("communityAboutTitle")}</h2>
+        <h2 className="mt-1 text-xl font-bold tracking-tight">
+          {t("communityAboutTitle")}
+        </h2>
         <p className="mt-2 text-sm leading-relaxed text-muted-foreground">
           {t("communityAboutDescription")}
         </p>
       </section>
 
       <section className="mt-6">
-        <h2 className="text-xl font-bold tracking-tight">{t("communityMissionTitle")}</h2>
+        <h2 className="text-xl font-bold tracking-tight">
+          {t("communityMissionTitle")}
+        </h2>
         <div className="mt-3 grid grid-cols-2 gap-3 lg:grid-cols-4">
           {missions.map((mission) => {
             const Icon = mission.icon;
@@ -231,10 +257,14 @@ function FundraisingView({
                 key={mission.title}
                 className="rounded-3xl border border-border bg-card p-4 shadow-sm"
               >
-                <div className={`grid size-10 place-items-center rounded-2xl ${mission.color}`}>
+                <div
+                  className={`grid size-10 place-items-center rounded-2xl ${mission.color}`}
+                >
                   <Icon size={20} strokeWidth={2.2} aria-hidden="true" />
                 </div>
-                <h3 className="mt-3 text-sm font-bold leading-snug">{mission.title}</h3>
+                <h3 className="mt-3 text-sm font-bold leading-snug">
+                  {mission.title}
+                </h3>
                 <p className="mt-1 text-[11px] leading-relaxed text-muted-foreground">
                   {mission.description}
                 </p>
@@ -245,7 +275,9 @@ function FundraisingView({
       </section>
 
       <section className="mt-7">
-        <h2 className="text-xl font-bold tracking-tight">{t("communityActivitiesTitle")}</h2>
+        <h2 className="text-xl font-bold tracking-tight">
+          {t("communityActivitiesTitle")}
+        </h2>
         <p className="mt-2 text-sm leading-relaxed text-muted-foreground">
           {t("communityActivitiesDescription")}
         </p>
@@ -308,7 +340,9 @@ function RewardsView({
           icon={<Banknote className="size-6" />}
           title={t("communityCashReward")}
           detail={t("communityCashRewardDetail")}
-          availability={t("communityRewardCashAvailable", { count: cashRedemptions })}
+          availability={t("communityRewardCashAvailable", {
+            count: cashRedemptions,
+          })}
           tone="bg-sunshine/20 text-foreground"
         />
         <RewardCard
@@ -335,7 +369,9 @@ function RewardsView({
 function PointBalance({ label, value }: { label: string; value: string }) {
   return (
     <div className="rounded-2xl bg-card/80 p-3 ring-1 ring-primary/10">
-      <p className="text-[10px] font-bold uppercase tracking-wide text-muted-foreground">{label}</p>
+      <p className="text-[10px] font-bold uppercase tracking-wide text-muted-foreground">
+        {label}
+      </p>
       <p className="mt-1 text-lg font-bold text-foreground">{value}</p>
     </div>
   );
@@ -360,7 +396,11 @@ function ChoiceCard({
       onClick={onClick}
       className="flex w-full items-center gap-4 rounded-3xl border border-border bg-card p-5 text-left shadow-sm transition hover:-translate-y-0.5 hover:border-primary/40"
     >
-      <span className={`grid size-12 shrink-0 place-items-center rounded-2xl ${tone}`}>{icon}</span>
+      <span
+        className={`grid size-12 shrink-0 place-items-center rounded-2xl ${tone}`}
+      >
+        {icon}
+      </span>
       <span className="min-w-0 flex-1">
         <span className="block font-bold">{title}</span>
         <span className="mt-1 block text-sm leading-relaxed text-muted-foreground">
@@ -387,7 +427,9 @@ function RewardCard({
 }) {
   return (
     <article className="rounded-3xl border border-border bg-card p-5 shadow-sm">
-      <div className={`grid size-12 place-items-center rounded-2xl ${tone}`}>{icon}</div>
+      <div className={`grid size-12 place-items-center rounded-2xl ${tone}`}>
+        {icon}
+      </div>
       <h2 className="mt-4 text-lg font-bold">{title}</h2>
       <p className="mt-1 text-sm font-semibold text-primary">{detail}</p>
       <p className="mt-3 rounded-xl bg-secondary px-3 py-2 text-xs text-muted-foreground">

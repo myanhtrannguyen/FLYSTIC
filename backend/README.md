@@ -1,6 +1,6 @@
 # FLYSTIC API — Cloudflare Worker + D1
 
-Backend này là dịch vụ riêng cho ứng dụng FLYSTIC. Không đóng gói backend vào APK/AAB: Worker chạy trên Cloudflare, còn Android/PWA gọi API qua HTTPS.
+API của FLYSTIC chạy trên Cloudflare Workers và lưu dữ liệu trong D1. Website gọi API qua HTTPS.
 
 ## Những gì đã có
 
@@ -8,7 +8,7 @@ Backend này là dịch vụ riêng cho ứng dụng FLYSTIC. Không đóng gói
 - Auth bằng token ký HMAC; mật khẩu dùng PBKDF2-SHA-256 với salt riêng và `PASSWORD_PEPPER` chỉ nằm trong Cloudflare Secrets.
 - Bảo vệ đăng nhập bằng rate limit theo endpoint/email, đồng thời khoá 15 phút sau 5 lần đăng nhập sai trong 15 phút.
 - QR token chỉ lưu dưới dạng SHA-256 hash trong database, hết hạn sau 5 phút và chỉ xác nhận được một lần.
-- Quy tắc tính điểm nằm trên server, không tin dữ liệu điểm từ điện thoại.
+- Quy tắc tính điểm nằm trên server, xác thực và tính lại dữ liệu điểm được gửi từ trình duyệt.
 - Các endpoint: health, register/login, profile, stations, tạo/quét/xác nhận QR và ghi nhận bàn giao trạm.
 
 ## Triển khai

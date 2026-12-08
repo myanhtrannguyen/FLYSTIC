@@ -2,6 +2,8 @@ import { createContext, useCallback, useContext, useEffect, useState, type React
 import {
   apiRequest,
   hasRemoteApi,
+  identifyPlastic,
+  FlysticApiError,
   type ApiCollectionRun,
   type ApiDemoCampaign,
   type ApiLeaderboardRow,
@@ -9,7 +11,9 @@ import {
   type ApiStation,
   type ApiTransaction,
   type ApiUser,
-} from "@/lib/yoha-api";
+} from "@/lib/flystic-api";
+
+import type { PlasticRecognition } from "./plastic-recognition";
 
 export type Role = "student" | "admin";
 export type StudentOrganization = "hust" | "other";
@@ -104,6 +108,7 @@ type State = {
   locale: Locale;
 };
 
+// Keep existing browser sessions, demo data, and language preferences.
 const STORAGE_KEY = "yoha:state:v3";
 const SESSION_KEY = "yoha:session:v1";
 const LOCALE_KEY = "yoha:locale:v1";
@@ -148,6 +153,38 @@ const KOREAN_TRANSLATIONS: Record<string, string> = {
   authSignInNow: "로그인",
   authDemoNote: "프로토타입: 데이터는 현재 이 기기에 저장됩니다.",
   routeHome: "홈",
+  mascotGallery: "FLYSTIC 마스코트",
+  mascotCompanions: "동반자",
+  mascotPlastic: "플라스틱 분류 친구들",
+  mascotMeet: "마스코트 만나기",
+  identifyTitle: "플라스틱 분류",
+  identifyInstructions: "밝고 단순한 배경에서 물건 하나가 전부 나오게 촬영하세요. 재활용 번호가 보이면 함께 찍고 얼굴이나 개인정보는 제외하세요. 사진 분석을 누르면 AI 서비스로 사진이 전송됩니다.",
+  identifyOpenCamera: "카메라 열기",
+  identifyCapture: "사진 찍기",
+  identifyUpload: "사진 업로드",
+  identifyPreview: "물건 사진 미리보기",
+  identifyAnalyze: "사진 분석",
+  identifyPreparing: "사진 준비 중…",
+  identifyAnalyzing: "분류 중…",
+  identifyResult: "분류 결과",
+  identifyCheckCode: "AI 추정 결과입니다. 재활용 표시를 확인하거나 확실하지 않으면 수거 담당자에게 문의하세요.",
+  identifyCameraUnavailable: "카메라를 열 수 없습니다. 권한을 확인하거나 사진을 업로드하세요.",
+  identifyInvalid: "사진을 읽을 수 없습니다. JPEG, PNG 또는 WebP 파일을 선택하세요.",
+  identifyTooLarge: "사진이 너무 큽니다. 더 작은 파일로 시도하세요.",
+  identifySession: "학생 계정으로 다시 로그인하세요.",
+  identifyRateLimit: "요청이 너무 많습니다. 1분 뒤 다시 시도하세요.",
+  identifyUnavailable: "일시적으로 분류할 수 없습니다. 나중에 다시 시도하세요.",
+  identifyNetwork: "사진을 분석할 수 없습니다. 연결을 확인하고 다시 시도하세요.",
+  identifyDemo: "실제 웹사이트에서 로그인하면 사진을 분석할 수 있습니다.",
+  identifyHigh: "높은 신뢰도",
+  identifyMedium: "중간 신뢰도",
+  identifyLow: "낮은 신뢰도",
+  identifyNotPlastic: "플라스틱이 아닐 가능성이 높음",
+  identifyUnknown: "분류할 수 없음",
+  identifyResinCode: "보이는 재활용 번호: {code}",
+  identifyRetake: "밝은 곳에서 물건 하나와 재활용 표시가 보이게 다시 촬영하세요.",
+  identifyAccepted: "FLYSTIC에서 수거하는 플라스틱입니다.",
+  identifyRejected: "FLYSTIC 수거 대상에 포함되지 않는 재질입니다.",
   routeMap: "지도",
   routeScan: "QR 스캔",
   routeRewards: "선물 교환",
@@ -622,6 +659,38 @@ const TRANSLATIONS = {
     authSignInNow: "Đăng nhập",
     authDemoNote: "Bản thử nghiệm: dữ liệu hiện được lưu trên thiết bị này.",
     routeHome: "Trang chủ",
+    mascotGallery: "Mascot FLYSTIC",
+    mascotCompanions: "Bạn đồng hành",
+    mascotPlastic: "Mascot phân loại nhựa",
+    mascotMeet: "Gặp các mascot",
+    identifyTitle: "Nhận diện nhựa",
+    identifyInstructions: "Chụp một vật phẩm, lấy trọn vật trong khung hình và dùng nền đơn giản, đủ sáng. Nếu có mã tái chế, hãy để mã hiện rõ. Tránh chụp mặt người hoặc thông tin cá nhân. Ảnh được gửi đến dịch vụ AI khi bạn chọn Phân tích ảnh.",
+    identifyOpenCamera: "Mở camera",
+    identifyCapture: "Chụp ảnh",
+    identifyUpload: "Tải ảnh lên",
+    identifyPreview: "Ảnh xem trước của vật phẩm",
+    identifyAnalyze: "Phân tích ảnh",
+    identifyPreparing: "Đang chuẩn bị ảnh…",
+    identifyAnalyzing: "Đang nhận diện…",
+    identifyResult: "Kết quả nhận diện",
+    identifyCheckCode: "Đây là ước tính của AI. Hãy đối chiếu ký hiệu tái chế dưới đáy hoặc hỏi quản trị viên trạm nếu chưa chắc.",
+    identifyCameraUnavailable: "Không mở được camera. Hãy kiểm tra quyền camera hoặc tải ảnh lên.",
+    identifyInvalid: "Không đọc được ảnh. Hãy chọn một tệp JPEG, PNG hoặc WebP.",
+    identifyTooLarge: "Ảnh quá lớn. Hãy thử ảnh có dung lượng nhỏ hơn.",
+    identifySession: "Hãy đăng nhập lại bằng tài khoản sinh viên.",
+    identifyRateLimit: "Bạn đã gửi nhiều yêu cầu. Hãy thử lại sau một phút.",
+    identifyUnavailable: "Nhận diện đang tạm gián đoạn. Hãy thử lại sau.",
+    identifyNetwork: "Không thể phân tích ảnh. Hãy kiểm tra kết nối và thử lại.",
+    identifyDemo: "Đăng nhập trên bản web chính thức để phân tích ảnh.",
+    identifyHigh: "Độ tin cậy cao",
+    identifyMedium: "Độ tin cậy trung bình",
+    identifyLow: "Độ tin cậy thấp",
+    identifyNotPlastic: "Có thể không phải nhựa",
+    identifyUnknown: "Chưa xác định được",
+    identifyResinCode: "Mã tái chế nhìn thấy: {code}",
+    identifyRetake: "Hãy chụp lại một vật phẩm ở nơi đủ sáng, ưu tiên góc thấy mã tái chế.",
+    identifyAccepted: "FLYSTIC tiếp nhận loại nhựa này.",
+    identifyRejected: "Vật liệu này không thuộc nhóm FLYSTIC tiếp nhận.",
     routeMap: "Bản đồ",
     routeScan: "Quét QR",
     routeRewards: "Đổi quà",
@@ -1112,6 +1181,38 @@ const TRANSLATIONS = {
     authSignInNow: "Sign in",
     authDemoNote: "Prototype: data is currently stored on this device.",
     routeHome: "Home",
+    mascotGallery: "FLYSTIC mascots",
+    mascotCompanions: "Companions",
+    mascotPlastic: "Plastic sorting mascots",
+    mascotMeet: "Meet the mascots",
+    identifyTitle: "Identify plastic",
+    identifyInstructions: "Photograph one whole item against a simple, well-lit background. Include the resin code if visible. Keep faces and personal information out of the photo. Choose Analyze photo to send the image to the AI service.",
+    identifyOpenCamera: "Open camera",
+    identifyCapture: "Take photo",
+    identifyUpload: "Upload photo",
+    identifyPreview: "Preview of the item",
+    identifyAnalyze: "Analyze photo",
+    identifyPreparing: "Preparing photo…",
+    identifyAnalyzing: "Identifying…",
+    identifyResult: "Identification result",
+    identifyCheckCode: "This is an AI estimate. Check the recycling symbol or ask a station administrator if unsure.",
+    identifyCameraUnavailable: "Could not open the camera. Check camera permission or upload a photo.",
+    identifyInvalid: "Could not read the image. Choose a JPEG, PNG, or WebP file.",
+    identifyTooLarge: "The photo is too large. Try a smaller file.",
+    identifySession: "Sign in again with a student account.",
+    identifyRateLimit: "Too many requests. Try again in a minute.",
+    identifyUnavailable: "Identification is temporarily unavailable. Try again later.",
+    identifyNetwork: "Could not analyze the photo. Check your connection and try again.",
+    identifyDemo: "Sign in on the live website to analyze photos.",
+    identifyHigh: "High confidence",
+    identifyMedium: "Medium confidence",
+    identifyLow: "Low confidence",
+    identifyNotPlastic: "Likely not plastic",
+    identifyUnknown: "Could not identify",
+    identifyResinCode: "Visible resin code: {code}",
+    identifyRetake: "Retake the photo in good light with one item and its resin mark visible.",
+    identifyAccepted: "FLYSTIC accepts this plastic type.",
+    identifyRejected: "This material is outside the FLYSTIC collection categories.",
     routeMap: "Map",
     routeScan: "Scan QR",
     routeRewards: "Rewards",
@@ -1542,6 +1643,8 @@ const TRANSLATIONS = {
     adminReportEstimated: "Estimated from the configured conversion factor",
     adminReportCsvDownloaded: "CSV report downloaded",
     adminReportViewLive: "Last 7 days",
+    adminReportViewDemo: "June–July 2026 demo",
+    adminReportDemoLabel: "Simulated data",
     adminReportDemoDescription:
       "FLYSTIC product-demo data made of fictional accounts and transactions, not real operating results.",
     adminRegisteredStudents: "Registered student accounts",
@@ -1825,6 +1928,7 @@ type Ctx = {
     inviteCode?: string;
   }) => Promise<User>;
   signOut: () => void;
+  recognizePlastic: (image: Blob) => Promise<PlasticRecognition>;
   createTransaction: (input: {
     items: { plasticType: PlasticType; quantity: number; cleanliness: Cleanliness }[];
     collectionPoint: string;
@@ -1841,7 +1945,7 @@ type Ctx = {
   refresh: () => Promise<void>;
 };
 
-const YohaContext = createContext<Ctx | null>(null);
+const FlysticContext = createContext<Ctx | null>(null);
 
 function uid() {
   return Math.random().toString(36).slice(2, 10);
@@ -1976,7 +2080,7 @@ function mapApiLeaderboard(row: ApiLeaderboardRow): LeaderboardRow {
   return { ...row };
 }
 
-export function YohaProvider({ children }: { children: ReactNode }) {
+export function FlysticProvider({ children }: { children: ReactNode }) {
   const [state, setState] = useState<State>(initial);
   const [isReady, setIsReady] = useState(false);
 
@@ -2296,6 +2400,12 @@ export function YohaProvider({ children }: { children: ReactNode }) {
     await refreshRemoteState(readRemoteSession(), state.locale);
   };
 
+  const recognizePlastic: Ctx["recognizePlastic"] = async (image) => {
+    const token = readRemoteSession();
+    if (!token) throw new FlysticApiError("Sign in to identify plastic", 401);
+    return identifyPlastic(image, token, state.locale);
+  };
+
   const getLeaderboard = useCallback<Ctx["getLeaderboard"]>(
     async (period) => {
       if (!hasRemoteApi) return state.leaderboard;
@@ -2308,7 +2418,7 @@ export function YohaProvider({ children }: { children: ReactNode }) {
   );
 
   return (
-    <YohaContext.Provider
+    <FlysticContext.Provider
       value={{
         state,
         locale: state.locale,
@@ -2324,22 +2434,23 @@ export function YohaProvider({ children }: { children: ReactNode }) {
         emptyCollectionPoint,
         getTransaction,
         getLeaderboard,
+        recognizePlastic,
         refresh,
       }}
     >
       {children}
-    </YohaContext.Provider>
+    </FlysticContext.Provider>
   );
 }
 
-export function useYoha() {
-  const ctx = useContext(YohaContext);
-  if (!ctx) throw new Error("useYoha must be inside YohaProvider");
+export function useFlystic() {
+  const ctx = useContext(FlysticContext);
+  if (!ctx) throw new Error("useFlystic must be inside FlysticProvider");
   return ctx;
 }
 
 export function useTranslation() {
-  const ctx = useContext(YohaContext);
-  if (!ctx) throw new Error("useTranslation must be inside YohaProvider");
+  const ctx = useContext(FlysticContext);
+  if (!ctx) throw new Error("useTranslation must be inside FlysticProvider");
   return { locale: ctx.locale, setLocale: ctx.setLocale, t: ctx.t };
 }

@@ -5,9 +5,9 @@ import {
   getStationFillPercent,
   getLocalizedCollectionPoint,
   useTranslation,
-  useYoha,
-} from "@/lib/yoha-store";
-import hustMap from "@/assets/hust-campus-map.JPG";
+  useFlystic,
+} from "@/lib/flystic-store";
+import hustMap from "@/assets/hust-campus-map.jpg";
 import { useRef, useState, type PointerEvent as ReactPointerEvent } from "react";
 
 const ZOOM_STEP = 0.25;
@@ -20,7 +20,7 @@ export const Route = createFileRoute("/app/map")({
 
 function MapPage() {
   const { t } = useTranslation();
-  const { state, isRemote } = useYoha();
+  const { state, isRemote } = useFlystic();
   const points = COLLECTION_POINTS;
   const [zoom, setZoom] = useState(MIN_ZOOM);
   const [pan, setPan] = useState({ x: 0, y: 0 });

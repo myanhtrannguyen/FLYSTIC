@@ -20,6 +20,7 @@ import { Route as AppRewardsRouteImport } from './routes/app.rewards'
 import { Route as AppProfileRouteImport } from './routes/app.profile'
 import { Route as AppMapRouteImport } from './routes/app.map'
 import { Route as AppLeaderboardRouteImport } from './routes/app.leaderboard'
+import { Route as AppIdentifyRouteImport } from './routes/app.identify'
 import { Route as AppGuideRouteImport } from './routes/app.guide'
 import { Route as AdminTransactionsRouteImport } from './routes/admin.transactions'
 import { Route as AdminReportsRouteImport } from './routes/admin.reports'
@@ -80,6 +81,11 @@ const AppLeaderboardRoute = AppLeaderboardRouteImport.update({
   path: '/leaderboard',
   getParentRoute: () => AppRoute,
 } as any)
+const AppIdentifyRoute = AppIdentifyRouteImport.update({
+  id: '/identify',
+  path: '/identify',
+  getParentRoute: () => AppRoute,
+} as any)
 const AppGuideRoute = AppGuideRouteImport.update({
   id: '/guide',
   path: '/guide',
@@ -110,6 +116,7 @@ export interface FileRoutesByFullPath {
   '/admin/reports': typeof AdminReportsRoute
   '/admin/transactions': typeof AdminTransactionsRoute
   '/app/guide': typeof AppGuideRoute
+  '/app/identify': typeof AppIdentifyRoute
   '/app/leaderboard': typeof AppLeaderboardRoute
   '/app/map': typeof AppMapRoute
   '/app/profile': typeof AppProfileRoute
@@ -125,6 +132,7 @@ export interface FileRoutesByTo {
   '/admin/reports': typeof AdminReportsRoute
   '/admin/transactions': typeof AdminTransactionsRoute
   '/app/guide': typeof AppGuideRoute
+  '/app/identify': typeof AppIdentifyRoute
   '/app/leaderboard': typeof AppLeaderboardRoute
   '/app/map': typeof AppMapRoute
   '/app/profile': typeof AppProfileRoute
@@ -143,6 +151,7 @@ export interface FileRoutesById {
   '/admin/reports': typeof AdminReportsRoute
   '/admin/transactions': typeof AdminTransactionsRoute
   '/app/guide': typeof AppGuideRoute
+  '/app/identify': typeof AppIdentifyRoute
   '/app/leaderboard': typeof AppLeaderboardRoute
   '/app/map': typeof AppMapRoute
   '/app/profile': typeof AppProfileRoute
@@ -162,6 +171,7 @@ export interface FileRouteTypes {
     | '/admin/reports'
     | '/admin/transactions'
     | '/app/guide'
+    | '/app/identify'
     | '/app/leaderboard'
     | '/app/map'
     | '/app/profile'
@@ -177,6 +187,7 @@ export interface FileRouteTypes {
     | '/admin/reports'
     | '/admin/transactions'
     | '/app/guide'
+    | '/app/identify'
     | '/app/leaderboard'
     | '/app/map'
     | '/app/profile'
@@ -194,6 +205,7 @@ export interface FileRouteTypes {
     | '/admin/reports'
     | '/admin/transactions'
     | '/app/guide'
+    | '/app/identify'
     | '/app/leaderboard'
     | '/app/map'
     | '/app/profile'
@@ -289,6 +301,13 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof AppLeaderboardRouteImport
       parentRoute: typeof AppRoute
     }
+    '/app/identify': {
+      id: '/app/identify'
+      path: '/identify'
+      fullPath: '/app/identify'
+      preLoaderRoute: typeof AppIdentifyRouteImport
+      parentRoute: typeof AppRoute
+    }
     '/app/guide': {
       id: '/app/guide'
       path: '/guide'
@@ -338,6 +357,7 @@ const AdminRouteWithChildren = AdminRoute._addFileChildren(AdminRouteChildren)
 
 interface AppRouteChildren {
   AppGuideRoute: typeof AppGuideRoute
+  AppIdentifyRoute: typeof AppIdentifyRoute
   AppLeaderboardRoute: typeof AppLeaderboardRoute
   AppMapRoute: typeof AppMapRoute
   AppProfileRoute: typeof AppProfileRoute
@@ -348,6 +368,7 @@ interface AppRouteChildren {
 
 const AppRouteChildren: AppRouteChildren = {
   AppGuideRoute: AppGuideRoute,
+  AppIdentifyRoute: AppIdentifyRoute,
   AppLeaderboardRoute: AppLeaderboardRoute,
   AppMapRoute: AppMapRoute,
   AppProfileRoute: AppProfileRoute,

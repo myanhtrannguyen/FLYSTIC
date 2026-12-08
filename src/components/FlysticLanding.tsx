@@ -1,6 +1,18 @@
+import { FlysticMascotGallery } from "@/components/FlysticMascots";
 import { Link } from "@tanstack/react-router";
-import { GraduationCap, HandHeart, Mail, MapPin, QrCode, Recycle } from "lucide-react";
-import { COLLECTION_POINTS, getLocalizedCollectionPoint, useTranslation } from "@/lib/yoha-store";
+import {
+  GraduationCap,
+  HandHeart,
+  Mail,
+  MapPin,
+  QrCode,
+  Recycle,
+} from "lucide-react";
+import {
+  COLLECTION_POINTS,
+  getLocalizedCollectionPoint,
+  useTranslation,
+} from "@/lib/flystic-store";
 
 /**
  * Decorative plastic-waste themed background: tiled SVG pattern of
@@ -9,7 +21,10 @@ import { COLLECTION_POINTS, getLocalizedCollectionPoint, useTranslation } from "
  */
 export function PlasticPatternBackdrop() {
   return (
-    <div aria-hidden className="pointer-events-none absolute inset-0 overflow-hidden">
+    <div
+      aria-hidden
+      className="pointer-events-none absolute inset-0 overflow-hidden"
+    >
       {/* Tiled icon pattern */}
       <svg
         className="absolute inset-0 h-full w-full opacity-[0.09]"
@@ -17,7 +32,7 @@ export function PlasticPatternBackdrop() {
       >
         <defs>
           <pattern
-            id="yoha-plastic"
+            id="flystic-plastic"
             x="0"
             y="0"
             width="220"
@@ -36,7 +51,11 @@ export function PlasticPatternBackdrop() {
               <line x1="6" y1="22" x2="26" y2="22" />
             </g>
             {/* Leaf */}
-            <g transform="translate(110 50)" fill="currentColor" className="text-leaf">
+            <g
+              transform="translate(110 50)"
+              fill="currentColor"
+              className="text-leaf"
+            >
               <path
                 d="M0 20 C 0 6, 14 0, 28 0 C 28 14, 22 28, 8 28 C 4 28, 0 24, 0 20 Z"
                 opacity="0.55"
@@ -56,7 +75,11 @@ export function PlasticPatternBackdrop() {
               <path d="M4 18 l-2 4 l4 0" />
             </g>
             {/* Droplet */}
-            <g transform="translate(50 140)" fill="currentColor" className="text-ocean">
+            <g
+              transform="translate(50 140)"
+              fill="currentColor"
+              className="text-ocean"
+            >
               <path
                 d="M14 0 C 22 10, 26 18, 26 22 a 12 12 0 1 1 -24 0 C 2 18, 6 10, 14 0 Z"
                 opacity="0.4"
@@ -87,7 +110,7 @@ export function PlasticPatternBackdrop() {
             </g>
           </pattern>
         </defs>
-        <rect width="100%" height="100%" fill="url(#yoha-plastic)" />
+        <rect width="100%" height="100%" fill="url(#flystic-plastic)" />
       </svg>
 
       {/* Soft color blobs */}
@@ -105,7 +128,9 @@ export function PlasticPatternBackdrop() {
       </FloatingIcon>
       <FloatingIcon
         className="right-[10%] top-[12%] text-leaf"
-        style={{ "--r": "12deg", animationDelay: "1.2s" } as React.CSSProperties}
+        style={
+          { "--r": "12deg", animationDelay: "1.2s" } as React.CSSProperties
+        }
         size={72}
       >
         <LeafIcon />
@@ -119,14 +144,18 @@ export function PlasticPatternBackdrop() {
       </FloatingIcon>
       <FloatingIcon
         className="right-[14%] bottom-[24%] text-coral"
-        style={{ "--r": "-14deg", animationDelay: "0.6s" } as React.CSSProperties}
+        style={
+          { "--r": "-14deg", animationDelay: "0.6s" } as React.CSSProperties
+        }
         size={52}
       >
         <CapIcon />
       </FloatingIcon>
       <FloatingIcon
         className="left-1/2 top-[8%] text-sunshine"
-        style={{ "--r": "20deg", animationDelay: "1.8s" } as React.CSSProperties}
+        style={
+          { "--r": "20deg", animationDelay: "1.8s" } as React.CSSProperties
+        }
         size={48}
       >
         <DropletIcon />
@@ -255,6 +284,19 @@ function Hero() {
                 {t("landingViewMap")}
               </Link>
             </div>
+            <a
+              href="#mascots"
+              className="mt-5 inline-flex items-center gap-2 rounded-lg text-sm font-semibold text-primary underline-offset-4 hover:underline"
+            >
+              <img
+                src="/mascots/sproutling.png"
+                alt=""
+                width={36}
+                height={36}
+                className="[image-rendering:pixelated]"
+              />
+              {t("mascotMeet")}
+            </a>
 
             <div className="mt-10 max-w-xl rounded-3xl border border-primary/20 bg-card/85 p-5 shadow-[var(--shadow-soft)]">
               <div className="flex items-center gap-3">
@@ -265,7 +307,9 @@ function Hero() {
                   <p className="text-xs font-bold uppercase tracking-wider text-primary">
                     {t("landingPilotLabel")}
                   </p>
-                  <p className="mt-0.5 text-sm font-bold">{t("landingPilotTitle")}</p>
+                  <p className="mt-0.5 text-sm font-bold">
+                    {t("landingPilotTitle")}
+                  </p>
                 </div>
               </div>
               <p className="mt-3 text-sm leading-relaxed text-muted-foreground">
@@ -342,7 +386,9 @@ function HowItWorks() {
         <p className="text-xs font-bold uppercase tracking-widest text-primary">
           {t("landingHowItWorksLabel")}
         </p>
-        <h2 className="mt-3 text-4xl font-bold tracking-tight">{t("landingHowItWorksTitle")}</h2>
+        <h2 className="mt-3 text-4xl font-bold tracking-tight">
+          {t("landingHowItWorksTitle")}
+        </h2>
       </div>
       <ol className="grid gap-6 md:grid-cols-2 lg:grid-cols-4">
         {steps.map((s) => (
@@ -350,7 +396,9 @@ function HowItWorks() {
             key={s.n}
             className="relative overflow-hidden rounded-3xl border border-border bg-card p-6 shadow-[var(--shadow-soft)]"
           >
-            <span className="font-display text-5xl font-bold text-primary/30">{s.n}</span>
+            <span className="font-display text-5xl font-bold text-primary/30">
+              {s.n}
+            </span>
             <h3 className="mt-4 text-lg font-bold">{s.t}</h3>
             <p className="mt-2 text-sm text-muted-foreground">{s.d}</p>
           </li>
@@ -392,8 +440,12 @@ function AdminPreview() {
           <p className="text-xs font-bold uppercase tracking-widest text-ocean">
             {t("landingProjectLabel")}
           </p>
-          <h2 className="mt-3 text-4xl font-bold tracking-tight">{t("landingAdminTitle")}</h2>
-          <p className="mt-4 max-w-md text-muted-foreground">{t("landingAdminDescription")}</p>
+          <h2 className="mt-3 text-4xl font-bold tracking-tight">
+            {t("landingAdminTitle")}
+          </h2>
+          <p className="mt-4 max-w-md text-muted-foreground">
+            {t("landingAdminDescription")}
+          </p>
           <div className="mt-6 rounded-3xl border border-primary/20 bg-primary/5 p-5">
             <p className="text-xs font-bold uppercase tracking-wider text-primary">
               {t("landingPilotLabel")}
@@ -521,7 +573,9 @@ function Footer() {
     <footer className="relative mt-10 border-t border-border bg-foreground text-background">
       <div className="mx-auto max-w-7xl px-6 py-12 text-center">
         <p className="text-xl font-bold">FLYSTIC</p>
-        <p className="mt-2 text-sm text-background/60">{t("landingFooterProjectDescription")}</p>
+        <p className="mt-2 text-sm text-background/60">
+          {t("landingFooterProjectDescription")}
+        </p>
         <UniversityStickers className="mt-5 justify-center" />
         <a
           href="mailto:myanh260305@gmail.com"
@@ -530,13 +584,15 @@ function Footer() {
           <Mail className="size-4" aria-hidden="true" />
           myanh260305@gmail.com
         </a>
-        <p className="mt-6 text-xs text-background/40">{t("landingFooterCopyright")}</p>
+        <p className="mt-6 text-xs text-background/40">
+          {t("landingFooterCopyright")}
+        </p>
       </div>
     </footer>
   );
 }
 
-export function YohaLanding() {
+export function FlysticLanding() {
   const { t } = useTranslation();
 
   return (
@@ -569,6 +625,7 @@ export function YohaLanding() {
           </Link>
         </nav>
         <Hero />
+        <FlysticMascotGallery />
         <div id="how">
           <HowItWorks />
         </div>

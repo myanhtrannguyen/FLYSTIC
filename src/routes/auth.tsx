@@ -1,7 +1,7 @@
 import { createFileRoute, useNavigate, Link } from "@tanstack/react-router";
 import { useState } from "react";
-import { useYoha, useTranslation, type Role, type StudentOrganization } from "@/lib/yoha-store";
-import { PlasticPatternBackdrop } from "@/components/YohaLanding";
+import { useFlystic, useTranslation, type Role, type StudentOrganization } from "@/lib/flystic-store";
+import { PlasticPatternBackdrop } from "@/components/FlysticLanding";
 
 const HUST_SCHOOLS = [
   "Trường Công nghệ Thông tin và Truyền thông",
@@ -22,7 +22,7 @@ export const Route = createFileRoute("/auth")({
 });
 
 function AuthPage() {
-  const { signIn, isRemote } = useYoha();
+  const { signIn, isRemote } = useFlystic();
   const { t } = useTranslation();
   const navigate = useNavigate();
   const [mode, setMode] = useState<"login" | "register">("login");

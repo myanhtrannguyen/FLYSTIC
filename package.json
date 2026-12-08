@@ -1,5 +1,5 @@
 {
-  "name": "tanstack_start_ts",
+  "name": "flystic-web",
   "private": true,
   "sideEffects": false,
   "type": "module",
@@ -7,7 +7,10 @@
     "dev": "vite dev",
     "build": "NITRO_COMPATIBILITY_DATE=2026-08-14 vite build",
     "build:dev": "NITRO_COMPATIBILITY_DATE=2026-08-14 vite build --mode development",
-    "preview": "vite preview",
+    "preview": "wrangler dev --port 5173",
+    "deploy": "npm run build && wrangler deploy",
+    "typecheck": "tsc --noEmit",
+    "test:identify": "node --experimental-transform-types --test tests/plastic-recognition.test.mjs",
     "lint": "eslint .",
     "format": "prettier --write .",
     "api:dev": "wrangler dev --config backend/wrangler.jsonc --local",
@@ -75,7 +78,6 @@
   "devDependencies": {
     "@cloudflare/workers-types": "^5.20260814.1",
     "@eslint/js": "^9.32.0",
-    "@lovable.dev/vite-tanstack-config": "2.6.2",
     "@types/node": "^22.16.5",
     "@types/react": "^19.2.0",
     "@types/react-dom": "^19.2.0",

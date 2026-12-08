@@ -1,12 +1,16 @@
 # Dependencies
 node_modules/
+.npm/
 
 # Build output and caches
 .output/
 dist/
 .vite/
+.vite-temp/
 .vinxi/
 .tanstack/
+.cache/
+.eslintcache
 coverage/
 *.tsbuildinfo
 
@@ -15,12 +19,20 @@ coverage/
 .dev.vars
 .dev.vars.*
 !.dev.vars.example
+!.dev.vars.*.example
+
+# Local SQLite databases and journal files
+*.sqlite
+*.sqlite-*
+*.sqlite3
+*.sqlite3-*
 
 # Local environment files
 .env
 .env.*
 !.env.example
 !.env.*.example
+.envrc.local
 
 # Logs
 *.log
@@ -35,3 +47,9 @@ Thumbs.db
 .idea/
 .vscode/
 *.swp
+
+# Local Android prototype and Java upgrade tooling
+/.local-archive/
+/.gradle/
+/local.properties
+/.github/modernize/

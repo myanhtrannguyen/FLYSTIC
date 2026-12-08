@@ -1,9 +1,18 @@
 # Task Specification: AI Plastic Recognition
 
-**Status:** Planned  
+**Status:** Pilot implementation
+
 **Suggested branch:** `feature/ai-plastic-recognition`  
 **Owner:** Project collaborator  
 **Priority:** High
+
+## Implementation notes
+
+The student UI is available at `/app/identify`. It submits photos to the same-origin `POST /api/v1/ai/plastic-identify` endpoint on the web Worker. A service binding calls `yoha-api` to verify the existing session and role. The endpoint uses separate per-student and per-location route rate limits. The website does not persist submitted images.
+
+The pilot uses `@cf/qwen/qwen3.8-27b` with JSON-object output. On a small smoke set derived from the repository's PET illustration, the initial Moondream candidate returned an uncertain result even with a visible PET 1 label. Qwen returned PET with code 1 on the labeled image and requested a retake on the unmarked and multi-item images after the prompt was adjusted to count candidate objects. These checks cover the service integration and do not measure accuracy across resin types. The larger photo evaluation and physical-device checks below are pending.
+
+Run `npm run test:identify` for mocked API and normalization tests. The API Worker and D1 migrations use their own deployment process.
 
 ## 1. Background
 

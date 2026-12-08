@@ -4,8 +4,8 @@ import {
   getTransactionStatus,
   localeToNumberFormat,
   useTranslation,
-  useYoha,
-} from "@/lib/yoha-store";
+  useFlystic,
+} from "@/lib/flystic-store";
 
 export const Route = createFileRoute("/app/leaderboard")({
   component: LeaderboardPage,
@@ -28,7 +28,7 @@ function startOfCurrentWeek() {
 }
 
 function LeaderboardPage() {
-  const { state, isRemote, getLeaderboard } = useYoha();
+  const { state, isRemote, getLeaderboard } = useFlystic();
   const { t } = useTranslation();
   const user = state.user!;
   const [tab, setTab] = useState<"week" | "all" | "faculty">("week");
@@ -45,7 +45,8 @@ function LeaderboardPage() {
     () =>
       state.transactions.filter(
         (transaction) =>
-          getTransactionStatus(transaction) === "confirmed" && transaction.userId !== null,
+          getTransactionStatus(transaction) === "confirmed" &&
+          transaction.userId !== null,
       ),
     [state.transactions],
   );
@@ -61,13 +62,18 @@ function LeaderboardPage() {
           kg: tab === "week" ? 0 : state.totalKg,
         });
       }
-      return [...leaderboard.values()].sort((a, b) => b.points - a.points || b.kg - a.kg);
+      return [...leaderboard.values()].sort(
+        (a, b) => b.points - a.points || b.kg - a.kg,
+      );
     }
     const from = tab === "week" ? startOfCurrentWeek() : 0;
     const leaderboard = new Map<string, StudentRow>();
 
     confirmed
-      .filter((transaction) => (transaction.confirmedAt ?? transaction.createdAt) >= from)
+      .filter(
+        (transaction) =>
+          (transaction.confirmedAt ?? transaction.createdAt) >= from,
+      )
       .forEach((transaction) => {
         const current = leaderboard.get(transaction.userId!);
         leaderboard.set(transaction.userId!, {
@@ -94,7 +100,10 @@ function LeaderboardPage() {
       .sort((a, b) => b.points - a.points || b.kg - a.kg);
   }, [confirmed, isRemote, remoteRows, state.points, state.totalKg, tab, user]);
   const facultyRows = useMemo(() => {
-    const faculties = new Map<string, { name: string; points: number; members: Set<string> }>();
+    const faculties = new Map<
+      string,
+      { name: string; points: number; members: Set<string> }
+    >();
     rows.forEach((row) => {
       const current = faculties.get(row.faculty) ?? {
         name: row.faculty,
@@ -113,12 +122,14 @@ function LeaderboardPage() {
   const rest = rows.slice(3);
 
   return (
-    <div className="mx-auto max-w-md px-5 pt-8 animate-fade-in">
+    <div className="mx-auto max-w-4xl px-5 pt-8 lg:px-10 animate-fade-in">
       <Link to="/app" className="text-sm font-semibold text-muted-foreground">
         {t("backHome")}
       </Link>
       <h1 className="mt-2 text-2xl font-bold">🏆 {t("studentLeaderboard")}</h1>
-      <p className="mt-1 text-sm text-muted-foreground">{t("leaderboardDescription")}</p>
+      <p className="mt-1 text-sm text-muted-foreground">
+        {t("leaderboardDescription")}
+      </p>
 
       <div className="mt-4 inline-flex rounded-full bg-secondary p-1 text-xs font-semibold">
         {[
@@ -143,7 +154,8 @@ function LeaderboardPage() {
               {[1, 0, 2].map((index, position) => {
                 const row = top3[index];
                 if (!row) return <div key={position} />;
-                const height = index === 0 ? "h-32" : index === 1 ? "h-24" : "h-20";
+                const height =
+                  index === 0 ? "h-32" : index === 1 ? "h-24" : "h-20";
                 const tone =
                   index === 0
                     ? "bg-sunshine text-foreground"
@@ -162,7 +174,10 @@ function LeaderboardPage() {
                       {row.name.split(" ").slice(-2).join(" ")}
                     </p>
                     <p className="text-[10px] text-muted-foreground">
-                      {row.points.toLocaleString(localeToNumberFormat(state.locale))}đ
+                      {row.points.toLocaleString(
+                        localeToNumberFormat(state.locale),
+                      )}
+                      đ
                     </p>
                     <div
                       className={`mt-1 grid w-full place-items-center rounded-t-xl ${height} ${tone} font-black text-lg`}
@@ -209,13 +224,20 @@ function LeaderboardPage() {
                   </span>
                   <div className="flex-1">
                     <p className="text-sm font-semibold">{row.name}</p>
-                    <p className="text-[11px] text-muted-foreground">{row.faculty}</p>
+                    <p className="text-[11px] text-muted-foreground">
+                      {row.faculty}
+                    </p>
                   </div>
                   <div className="text-right">
                     <p className="text-sm font-bold text-primary">
-                      {row.points.toLocaleString(localeToNumberFormat(state.locale))}đ
+                      {row.points.toLocaleString(
+                        localeToNumberFormat(state.locale),
+                      )}
+                      đ
                     </p>
-                    <p className="text-[10px] text-muted-foreground">{row.kg.toFixed(1)} kg</p>
+                    <p className="text-[10px] text-muted-foreground">
+                      {row.kg.toFixed(1)} kg
+                    </p>
                   </div>
                 </li>
               );
@@ -241,7 +263,10 @@ function LeaderboardPage() {
                 </p>
               </div>
               <p className="text-sm font-bold text-primary">
-                {faculty.points.toLocaleString(localeToNumberFormat(state.locale))}đ
+                {faculty.points.toLocaleString(
+                  localeToNumberFormat(state.locale),
+                )}
+                đ
               </p>
             </li>
           ))}

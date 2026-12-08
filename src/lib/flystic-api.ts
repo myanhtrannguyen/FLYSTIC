@@ -1,3 +1,8 @@
+import {
+  RECOGNITION_PATH,
+  type PlasticRecognition,
+} from "./plastic-recognition";
+
 export type ApiUser = {
   id: string;
   email: string;
@@ -89,17 +94,19 @@ export type ApiSnapshot = {
   demoCampaign: ApiDemoCampaign | null;
 };
 
-export class YohaApiError extends Error {
+export class FlysticApiError extends Error {
   constructor(
     message: string,
     readonly status: number,
   ) {
     super(message);
-    this.name = "YohaApiError";
+    this.name = "FlysticApiError";
   }
 }
 
-const configuredBaseUrl = import.meta.env.VITE_API_BASE_URL?.trim().replace(/\/$/, "") ?? "";
+const configuredBaseUrl =
+  import.meta.env.VITE_API_BASE_URL?.trim().replace(/\/+$/, "") ||
+  (import.meta.env.MODE === "production" ? "https://api.yoha.io.vn" : "");
 
 export const hasRemoteApi = Boolean(configuredBaseUrl);
 
@@ -112,7 +119,7 @@ export async function apiRequest<T>(
   options: { method?: "GET" | "POST"; token?: string; body?: unknown } = {},
 ): Promise<T> {
   if (!configuredBaseUrl) {
-    throw new YohaApiError("Chưa cấu hình VITE_API_BASE_URL", 0);
+    throw new FlysticApiError("Chưa cấu hình VITE_API_BASE_URL", 0);
   }
 
   const response = await fetch(`${configuredBaseUrl}/api/v1${path}`, {
@@ -124,11 +131,33 @@ export async function apiRequest<T>(
     body: options.body ? JSON.stringify(options.body) : undefined,
   });
 
-  const payload = (await response.json().catch(() => null)) as { error?: unknown } | null;
+  const payload = (await response.json().catch(() => null)) as {
+    error?: unknown;
+  } | null;
   if (!response.ok) {
     const message =
-      payload && typeof payload.error === "string" ? payload.error : "Không thể kết nối máy chủ";
-    throw new YohaApiError(message, response.status);
+      payload && typeof payload.error === "string"
+        ? payload.error
+        : "Không thể kết nối máy chủ";
+    throw new FlysticApiError(message, response.status);
   }
   return payload as T;
+}
+
+export async function identifyPlastic(
+  image: Blob,
+  token: string,
+  locale: string,
+) {
+  const body = new FormData();
+  body.set("image", image, "plastic.jpg");
+  const response = await fetch(RECOGNITION_PATH, {
+    method: "POST",
+    body,
+    headers: { authorization: `Bearer ${token}`, "x-flystic-locale": locale },
+    signal: AbortSignal.timeout(45_000),
+  });
+  if (!response.ok)
+    throw new FlysticApiError("Plastic recognition failed", response.status);
+  return (await response.json()) as PlasticRecognition;
 }

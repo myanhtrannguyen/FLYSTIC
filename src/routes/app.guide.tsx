@@ -1,3 +1,4 @@
+import { PlasticMascot } from "@/components/FlysticMascots";
 import { createFileRoute, Link } from "@tanstack/react-router";
 import {
   PLASTIC_BASE,
@@ -6,7 +7,7 @@ import {
   type Cleanliness,
   type Locale,
   useTranslation,
-} from "@/lib/yoha-store";
+} from "@/lib/flystic-store";
 import petImg from "@/assets/plastic-pet.jpg";
 import hdpeImg from "@/assets/plastic-hdpe.jpg";
 import ppImg from "@/assets/plastic-pp.jpg";
@@ -31,7 +32,10 @@ type Guide = {
 };
 
 type GuideCode = Guide["code"];
-type GuideCopy = Pick<Guide, "name" | "value" | "features" | "examples" | "imageLabels">;
+type GuideCopy = Pick<
+  Guide,
+  "name" | "value" | "features" | "examples" | "imageLabels"
+>;
 type GuideMeta = Omit<Guide, keyof GuideCopy>;
 
 const GUIDE_ORDER: GuideCode[] = ["PET", "HDPE", "PP", "LDPE", "PS", "PVC"];
@@ -142,8 +146,12 @@ const GUIDE_COPIES: Record<Locale, Record<GuideCode, GuideCopy>> = {
     PVC: {
       name: "PVC (Số 3) & OTHER (Số 7)",
       value: "Khó tái chế, chứa phụ gia phức tạp",
-      features: "Bao gồm thẻ nhựa, bìa file hồ sơ, bình nước cá nhân dùng nhiều lần.",
-      examples: ["Thẻ sinh viên, bìa file (PVC)", "Bình nước cá nhân (PC - Số 7)"],
+      features:
+        "Bao gồm thẻ nhựa, bìa file hồ sơ, bình nước cá nhân dùng nhiều lần.",
+      examples: [
+        "Thẻ sinh viên, bìa file (PVC)",
+        "Bình nước cá nhân (PC - Số 7)",
+      ],
     },
   },
   en: {
@@ -162,7 +170,8 @@ const GUIDE_COPIES: Record<Locale, Record<GuideCode, GuideCopy>> = {
     HDPE: {
       name: "HDPE (No. 2)",
       value: "Recycling value: Very high and safe",
-      features: "Usually opaque, strongly coloured, sturdy, and heat resistant.",
+      features:
+        "Usually opaque, strongly coloured, sturdy, and heat resistant.",
       examples: [
         "Bottled milk containers",
         "Cosmetic, body-wash, and shampoo bottles",
@@ -173,7 +182,8 @@ const GUIDE_COPIES: Record<Locale, Record<GuideCode, GuideCopy>> = {
     PP: {
       name: "PP (No. 5)",
       value: "Recycling value: High",
-      features: "Very heat resistant, slightly opaque or coloured, and durable.",
+      features:
+        "Very heat resistant, slightly opaque or coloured, and durable.",
       examples: [
         "Rigid sealed milk-tea cups",
         "Takeaway food containers",
@@ -196,7 +206,8 @@ const GUIDE_COPIES: Record<Locale, Record<GuideCode, GuideCopy>> = {
     PS: {
       name: "PS (No. 6)",
       value: "Recycling value: Very low",
-      features: "Lightweight, foamed, or rigid and brittle enough to crack easily.",
+      features:
+        "Lightweight, foamed, or rigid and brittle enough to crack easily.",
       examples: [
         "Foam food boxes",
         "Single-use plastic spoons, forks, and knives",
@@ -207,8 +218,12 @@ const GUIDE_COPIES: Record<Locale, Record<GuideCode, GuideCopy>> = {
     PVC: {
       name: "PVC (No. 3) & OTHER (No. 7)",
       value: "Difficult to recycle; contains complex additives",
-      features: "Includes plastic cards, document folders, and reusable personal water bottles.",
-      examples: ["Student cards and document folders (PVC)", "Reusable water bottles (PC — No. 7)"],
+      features:
+        "Includes plastic cards, document folders, and reusable personal water bottles.",
+      examples: [
+        "Student cards and document folders (PVC)",
+        "Reusable water bottles (PC — No. 7)",
+      ],
     },
   },
   ko: {
@@ -228,7 +243,11 @@ const GUIDE_COPIES: Record<Locale, Record<GuideCode, GuideCopy>> = {
       name: "HDPE (2번)",
       value: "재활용 가치: 매우 높고 안전함",
       features: "대체로 불투명하고 색이 진하며, 단단하고 내열성이 좋습니다.",
-      examples: ["병 우유 용기", "화장품·바디워시·샴푸 용기", "두꺼운 마트 비닐봉지"],
+      examples: [
+        "병 우유 용기",
+        "화장품·바디워시·샴푸 용기",
+        "두꺼운 마트 비닐봉지",
+      ],
       imageLabels: ["불투명 우유병", "샴푸 용기", "마트 봉지"],
     },
     PP: {
@@ -254,7 +273,11 @@ const GUIDE_COPIES: Record<Locale, Record<GuideCode, GuideCopy>> = {
       name: "PS (6번)",
       value: "재활용 가치: 매우 낮음",
       features: "가볍고 스티로폼 형태이거나 단단하지만 쉽게 깨집니다.",
-      examples: ["스티로폼 음식 용기", "일회용 플라스틱 숟가락·포크·칼", "얇은 일회용 플라스틱 컵"],
+      examples: [
+        "스티로폼 음식 용기",
+        "일회용 플라스틱 숟가락·포크·칼",
+        "얇은 일회용 플라스틱 컵",
+      ],
       imageLabels: ["스티로폼 용기", "플라스틱 식기", "얇은 플라스틱 컵"],
     },
     PVC: {
@@ -280,21 +303,34 @@ function GuidePage() {
   }));
 
   return (
-    <div className="mx-auto max-w-md px-5 pt-8 animate-fade-in">
+    <div className="mx-auto max-w-6xl px-5 pt-8 lg:px-10 animate-fade-in">
       <Link to="/app" className="text-sm font-semibold text-muted-foreground">
         {t("backHome")}
       </Link>
       <h1 className="mt-2 text-2xl font-bold">{t("guideTitle")}</h1>
-      <p className="mt-1 text-sm text-muted-foreground">{t("guideDescription")}</p>
+      <p className="mt-1 text-sm text-muted-foreground">
+        {t("guideDescription")}
+      </p>
 
-      <section className="mt-6 space-y-3">
+      <Link
+        to="/app/identify"
+        className="mt-4 inline-flex min-h-11 items-center rounded-xl bg-primary px-4 text-sm font-bold text-primary-foreground"
+      >
+        {t("identifyTitle")}
+      </Link>
+
+      <section className="mt-6 grid gap-4 md:grid-cols-2">
         {guides.map((g) => (
-          <div key={g.code} className={`rounded-3xl border-2 p-5 ${g.tone}`}>
+          <div
+            key={g.code}
+            id={`guide-${g.code}`}
+            className={`scroll-mt-16 rounded-3xl border-2 p-5 ${g.tone}`}
+          >
             <div className="flex items-start justify-between gap-3">
               <div className="flex items-center gap-3">
                 <span className="text-3xl">{g.emoji}</span>
                 <div>
-                  <h3 className="font-bold">{g.name}</h3>
+                  <h2 className="font-bold">{g.name}</h2>
                   <p className="text-[11px] opacity-80">{g.value}</p>
                 </div>
               </div>
@@ -308,8 +344,14 @@ function GuidePage() {
                 </span>
               )}
             </div>
+            {g.code !== "PVC" && (
+              <div className="mt-3">
+                <PlasticMascot plasticType={g.code} />
+              </div>
+            )}
             <p className="mt-3 text-xs">
-              <b>{t("guideDetailsLabel")}</b> <span className="opacity-80">{g.features}</span>
+              <b>{t("guideDetailsLabel")}</b>{" "}
+              <span className="opacity-80">{g.features}</span>
             </p>
             <div className="mt-2">
               <p className="text-xs font-bold">{t("guideCommonItemsLabel")}</p>
@@ -344,14 +386,18 @@ function GuidePage() {
 
       <section className="mt-8 rounded-3xl border border-border bg-card p-5">
         <h2 className="font-bold">{t("guideQuality")}</h2>
-        <p className="mt-1 text-xs text-muted-foreground">{t("guideQualityHelp")}</p>
+        <p className="mt-1 text-xs text-muted-foreground">
+          {t("guideQualityHelp")}
+        </p>
         <div className="mt-4 space-y-2">
           {(["CLEAN", "NORMAL", "DIRTY"] as Cleanliness[]).map((c) => (
             <div
               key={c}
               className="flex items-center justify-between rounded-xl bg-secondary px-4 py-3 text-sm"
             >
-              <span className="font-semibold">{t(CLEANLINESS_LABEL_KEYS[c])}</span>
+              <span className="font-semibold">
+                {t(CLEANLINESS_LABEL_KEYS[c])}
+              </span>
               <span className="font-bold text-primary">×{CLEAN_MULT[c]}</span>
             </div>
           ))}
@@ -368,7 +414,9 @@ function GuidePage() {
           <div className="rounded-xl bg-card/70 p-3">
             <p>{t("guideExampleCleanDry")}</p>
             <p>{t("guideExampleDirty")}</p>
-            <p className="mt-1 font-bold text-primary">{t("guideRewardFormula", { total: 34 })}</p>
+            <p className="mt-1 font-bold text-primary">
+              {t("guideRewardFormula", { total: 34 })}
+            </p>
           </div>
         </div>
       </section>
