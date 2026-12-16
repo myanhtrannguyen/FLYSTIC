@@ -1,5 +1,6 @@
 import { Buffer } from "node:buffer";
 import {
+  ADMIN_RECOGNITION_PATH,
   IMAGE_TYPES,
   RECOGNITION_CATEGORIES,
   type PlasticRecognition,
@@ -275,8 +276,10 @@ export async function servePlasticRecognition(
       user?: { id?: string; role?: string };
     }>();
     if (!user?.id) throw new RequestFailure(401, "Sign in again.");
-    if (user.role !== "student")
-      throw new RequestFailure(403, "A student account is required.");
+    const isAdminEndpoint = new URL(request.url).pathname === ADMIN_RECOGNITION_PATH;
+    const requiredRole = isAdminEndpoint ? "admin" : "student";
+    if (user.role !== requiredRole)
+      throw new RequestFailure(403, `A ${requiredRole} account is required.`);
 
     const image = await readImage(request);
     const userLimit = await env.IDENTIFY_USER_LIMIT.limit({ key: user.id });

@@ -1,7 +1,8 @@
 import { createFileRoute, Link } from "@tanstack/react-router";
-import { useState, useEffect } from "react";
+import { useState, useEffect, useRef } from "react";
 import { Check, Copy } from "lucide-react";
 import { QRCodeSVG } from "qrcode.react";
+import { AdminPlasticReview } from "@/components/AdminPlasticReview";
 import {
   useTranslation,
   useFlystic,
@@ -26,7 +27,7 @@ export const Route = createFileRoute("/admin/new")({
   component: NewTransaction,
 });
 
-type Line = { plasticType: PlasticType; quantity: number; cleanliness: Cleanliness };
+type Line = { id: number; plasticType: PlasticType; quantity: number; cleanliness: Cleanliness };
 
 const ALL_TYPES: PlasticType[] = ["PET", "HDPE", "PP", "LDPE", "PS"];
 const KG_STEP = 0.1;
@@ -34,9 +35,10 @@ const roundKg = (value: number) => Math.round(value * 100) / 100;
 
 function NewTransaction() {
   const { t } = useTranslation();
-  const { state, createTransaction, cancelTransaction, getTransaction, isRemote } = useFlystic();
+  const { state, createTransaction, cancelTransaction, getTransaction, isRemote, recognizePlastic } = useFlystic();
+  const nextLineId = useRef(1);
   const [lines, setLines] = useState<Line[]>([
-    { plasticType: "PET", quantity: 1, cleanliness: "CLEAN" },
+    { id: 0, plasticType: "PET", quantity: 1, cleanliness: "CLEAN" },
   ]);
   const [collectionPoint, setCollectionPoint] = useState(
     state.user?.collectionPoint || COLLECTION_POINTS[0].name,
@@ -76,7 +78,8 @@ function NewTransaction() {
   function addLine() {
     const used = new Set(lines.map((l) => l.plasticType));
     const next = ALL_TYPES.find((t) => !used.has(t)) ?? "PET";
-    setLines((l) => [...l, { plasticType: next, quantity: 1, cleanliness: "CLEAN" }]);
+    const id = nextLineId.current++;
+    setLines((l) => [...l, { id, plasticType: next, quantity: 1, cleanliness: "CLEAN" }]);
   }
   function removeLine(i: number) {
     setLines((l) => (l.length === 1 ? l : l.filter((_, idx) => idx !== i)));
@@ -93,7 +96,8 @@ function NewTransaction() {
     setCreateError(null);
     setIsCreating(true);
     try {
-      const tx = await createTransaction({ items: lines, collectionPoint });
+      const items = lines.map(({ plasticType, quantity, cleanliness }) => ({ plasticType, quantity, cleanliness }));
+      const tx = await createTransaction({ items, collectionPoint });
       setActive(tx);
     } catch (cause) {
       setCreateError(cause instanceof Error ? cause.message : t("scanConfirmFail"));
@@ -270,7 +274,7 @@ function NewTransaction() {
               const pts = lineTotals[i];
               return (
                 <div
-                  key={i}
+                  key={line.id}
                   className="rounded-3xl border border-border bg-card p-5 animate-fade-in"
                 >
                   <div className="flex items-center justify-between">
@@ -303,6 +307,14 @@ function NewTransaction() {
                       </button>
                     ))}
                   </div>
+
+                  {isRemote && (
+                    <AdminPlasticReview
+                      recognize={recognizePlastic}
+                      types={ALL_TYPES}
+                      apply={(plasticType) => updateLine(i, { plasticType })}
+                    />
+                  )}
 
                   <div className="mt-4 grid gap-3 sm:grid-cols-2">
                     <div>

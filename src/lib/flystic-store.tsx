@@ -2407,7 +2407,7 @@ export function FlysticProvider({ children }: { children: ReactNode }) {
   const recognizePlastic: Ctx["recognizePlastic"] = async (image) => {
     const token = readRemoteSession();
     if (!token) throw new FlysticApiError("Sign in to identify plastic", 401);
-    return identifyPlastic(image, token, state.locale);
+    return identifyPlastic(image, token, state.locale, state.user?.role);
   };
 
   const getLeaderboard = useCallback<Ctx["getLeaderboard"]>(

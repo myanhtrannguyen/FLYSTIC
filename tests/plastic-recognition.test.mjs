@@ -166,3 +166,14 @@ test("provider failures return an error without echoing input or provider detail
   assert.equal(response.status, 503);
   assert.doesNotMatch(await response.text(), /internal provider detail/);
 });
+
+test("requires a station admin on the admin recognition route and returns guidance", async () => {
+  const adminRequest = () => new Request(endpoint.replace("/ai/", "/admin/ai/"), request());
+  assert.equal((await servePlasticRecognition(adminRequest(), bindings())).status, 403);
+  const response = await servePlasticRecognition(
+    adminRequest(),
+    bindings({ role: "admin", run: async () => ({ choices: [{ message: { content: answer } }] }) }),
+  );
+  assert.equal(response.status, 200);
+  assert.equal((await response.json()).category, "PET");
+});
