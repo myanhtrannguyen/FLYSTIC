@@ -2,7 +2,7 @@ import "./lib/error-capture";
 
 import { consumeLastCapturedError } from "./lib/error-capture";
 import { renderErrorPage } from "./lib/error-page";
-import { RECOGNITION_PATH } from "./lib/plastic-recognition";
+import { ADMIN_RECOGNITION_PATH, RECOGNITION_PATH } from "./lib/plastic-recognition";
 import { servePlasticRecognition } from "./lib/plastic-recognition.server";
 
 type ServerEntry = {
@@ -52,13 +52,14 @@ async function normalizeCatastrophicSsrResponse(
 
 export default {
   async fetch(request: Request, env: unknown, ctx: unknown) {
-    if (new URL(request.url).pathname === RECOGNITION_PATH) {
+    const path = new URL(request.url).pathname;
+    if (path === RECOGNITION_PATH || path === ADMIN_RECOGNITION_PATH) {
       const platformRequest = request as Request & {
         runtime?: { cloudflare?: { env: Cloudflare.Env } };
       };
       return servePlasticRecognition(
         request,
-        platformRequest.runtime?.cloudflare?.env,
+        platformRequest.runtime?.cloudflare?.env ?? (env as Cloudflare.Env | undefined),
       );
     }
 

@@ -1,4 +1,5 @@
 import {
+  ADMIN_RECOGNITION_PATH,
   RECOGNITION_PATH,
   type PlasticRecognition,
 } from "./plastic-recognition";
@@ -148,10 +149,11 @@ export async function identifyPlastic(
   image: Blob,
   token: string,
   locale: string,
+  role: "student" | "admin" = "student",
 ) {
   const body = new FormData();
   body.set("image", image, "plastic.jpg");
-  const response = await fetch(RECOGNITION_PATH, {
+  const response = await fetch(role === "admin" ? ADMIN_RECOGNITION_PATH : RECOGNITION_PATH, {
     method: "POST",
     body,
     headers: { authorization: `Bearer ${token}`, "x-flystic-locale": locale },

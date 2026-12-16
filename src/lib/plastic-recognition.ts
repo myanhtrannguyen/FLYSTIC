@@ -24,5 +24,6 @@ export type PlasticRecognition = {
   needsRetake: boolean;
 };
 
+export const ADMIN_RECOGNITION_PATH = "/api/v1/admin/ai/plastic-identify";
 export const RECOGNITION_PATH = "/api/v1/ai/plastic-identify";
 export const IMAGE_TYPES = ["image/jpeg", "image/png", "image/webp"] as const;
